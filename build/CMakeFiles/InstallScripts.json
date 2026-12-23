@@ -1,7 +1,0 @@
-{
-	"InstallScripts" : 
-	[
-		"C:/Projects/AutoECU/build/cmake_install.cmake"
-	],
-	"Parallel" : false
-}
