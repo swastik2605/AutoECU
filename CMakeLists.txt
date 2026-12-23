@@ -50,3 +50,10 @@ target_compile_options(autoecu_tests PRIVATE
     -Wpedantic
     -Werror
 )
+
+enable_testing()
+
+add_test(
+    NAME AutoECU_UnitTests
+    COMMAND autoecu_tests
+)

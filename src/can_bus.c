@@ -3,9 +3,8 @@
 #include <string.h>
 
 #include "can_bus.h"
-#define CAN_HEADER_SIZE 3
-#define CAN_FRAME_OVERHEAD 4
 
+/* Validate CAN frame */
 bool can_validate_frame(const CANFrame *frame)
 {
     if (frame == NULL)
@@ -20,6 +19,7 @@ bool can_validate_frame(const CANFrame *frame)
     return true;
 }
 
+/* Encode CAN frame into byte buffer */
 bool can_encode_frame(const CANFrame *frame,
                       uint8_t *buffer,
                       uint8_t buffer_size)
@@ -27,96 +27,84 @@ bool can_encode_frame(const CANFrame *frame,
     if (!can_validate_frame(frame) || buffer == NULL)
         return false;
 
-    uint8_t required_size = CAN_FRAME_OVERHEAD + frame->dlc;
+    uint8_t required_size =
+        (uint8_t)(CAN_FRAME_OVERHEAD + frame->dlc);
 
     if (buffer_size < required_size)
         return false;
 
-    buffer[0] = (uint8_t)((frame->id >> 8) & 0x07);
-    buffer[1] = (uint8_t)(frame->id & 0xFF);
+    /* Encode 11-bit CAN identifier */
+    buffer[0] = (uint8_t)((frame->id >> 8) & 0x07U);
+    buffer[1] = (uint8_t)(frame->id & 0xFFU);
+
+    /* Encode DLC */
     buffer[2] = frame->dlc;
 
+    /* Copy payload */
     memcpy(&buffer[CAN_HEADER_SIZE],
            frame->data,
            frame->dlc);
 
-    buffer[CAN_HEADER_SIZE + frame->dlc] = 0xAA;
+    /* Add custom frame terminator */
+    buffer[CAN_HEADER_SIZE + frame->dlc] =
+        CAN_TERMINATOR;
 
     return true;
 }
 
-
+/* Decode byte buffer into CAN frame */
 bool can_decode_frame(const uint8_t *buffer,
                       uint8_t buffer_size,
                       CANFrame *frame)
 {
-    printf("\n--- CAN DECODER DEBUG ---\n");
-
     if (buffer == NULL || frame == NULL)
-    {
-        printf("FAILED: NULL pointer\n");
         return false;
-    }
 
-    printf("Buffer size: %u\n", buffer_size);
-
-    if (buffer_size < 4)
-    {
-        printf("FAILED: Buffer too small\n");
+    if (buffer_size < CAN_FRAME_OVERHEAD)
         return false;
-    }
 
     uint8_t dlc = buffer[2];
 
-    printf("DLC: %u\n", dlc);
-    printf("Expected size: %u\n", 4U + dlc);
-    printf("Received size: %u\n", buffer_size);
-
+    /* Validate DLC */
     if (dlc > CAN_MAX_DATA_LENGTH)
-    {
-        printf("FAILED: Invalid DLC\n");
         return false;
-    }
 
-    if (buffer_size != 4U + dlc)
-    {
-        printf("FAILED: Buffer size mismatch\n");
+    /* Validate complete frame size */
+    uint8_t expected_size =
+        (uint8_t)(CAN_FRAME_OVERHEAD + dlc);
+
+    if (buffer_size != expected_size)
         return false;
-    }
 
-    printf("CAN ID high byte: %02X\n", buffer[0]);
-
-    if (buffer[0] > 0x07)
-    {
-        printf("FAILED: Invalid CAN ID\n");
+    /* Validate 11-bit identifier */
+    if (buffer[0] > 0x07U)
         return false;
-    }
 
-    printf("Terminator: %02X\n", buffer[buffer_size - 1]);
-
-    if (buffer[buffer_size - 1] != 0xAA)
-    {
-        printf("FAILED: Invalid terminator\n");
+    /* Validate frame terminator */
+    if (buffer[buffer_size - 1U] != CAN_TERMINATOR)
         return false;
-    }
 
+    /* Decode into temporary structure */
     CANFrame decoded = {0};
 
-    decoded.id = (uint16_t)(((uint16_t)buffer[0] << 8) |
-                            buffer[1]);
+    decoded.id = (uint16_t)(
+        ((uint16_t)buffer[0] << 8) |
+        buffer[1]
+    );
 
     decoded.dlc = dlc;
 
-    memcpy(decoded.data, &buffer[3], dlc);
+    memcpy(decoded.data,
+           &buffer[CAN_HEADER_SIZE],
+           dlc);
 
+    /* Update output only after successful validation */
     *frame = decoded;
-
-    printf("SUCCESS: CAN frame decoded!\n");
 
     return true;
 }
 
-
+/* Display decoded CAN frame */
 void can_display_frame(const CANFrame *frame)
 {
     if (!can_validate_frame(frame))
@@ -126,14 +114,19 @@ void can_display_frame(const CANFrame *frame)
     }
 
     printf("\n--- CAN MESSAGE ---\n");
-    printf("CAN ID : 0x%03X\n", frame->id);
-    printf("DLC    : %u\n", frame->dlc);
+
+    printf("CAN ID : 0x%03X\n",
+           (unsigned int)frame->id);
+
+    printf("DLC    : %u\n",
+           (unsigned int)frame->dlc);
 
     printf("DATA   : ");
 
     for (uint8_t i = 0; i < frame->dlc; i++)
     {
-        printf("%02X ", frame->data[i]);
+        printf("%02X ",
+               (unsigned int)frame->data[i]);
     }
 
     printf("\n");

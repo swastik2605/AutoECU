@@ -69,6 +69,106 @@ void test_invalid_can_identifier(void)
     TEST_ASSERT_FALSE(can_validate_frame(&frame));
 }
 
+void test_can_encode_decode_round_trip(void)
+{
+    CANFrame original = {
+        .id = 0x100,
+        .dlc = 4,
+        .data = {0x5C, 0x50, 0x0C, 0x41}
+    };
+
+    uint8_t buffer[CAN_FRAME_OVERHEAD + CAN_MAX_DATA_LENGTH] = {0};
+    CANFrame decoded = {0};
+
+    TEST_ASSERT_TRUE(
+        can_encode_frame(&original, buffer, sizeof(buffer))
+    );
+
+    TEST_ASSERT_TRUE(
+        can_decode_frame(
+            buffer,
+            CAN_FRAME_OVERHEAD + original.dlc,
+            &decoded
+        )
+    );
+
+    TEST_ASSERT_EQUAL_UINT16(original.id, decoded.id);
+    TEST_ASSERT_EQUAL_UINT8(original.dlc, decoded.dlc);
+
+    for (uint8_t i = 0; i < original.dlc; i++)
+    {
+        TEST_ASSERT_EQUAL_UINT8(
+            original.data[i],
+            decoded.data[i]
+        );
+    }
+}
+
+void test_can_zero_length_payload(void)
+{
+    CANFrame frame = {
+        .id = 0x100,
+        .dlc = 0,
+        .data = {0}
+    };
+
+    TEST_ASSERT_TRUE(can_validate_frame(&frame));
+}
+
+void test_can_invalid_dlc(void)
+{
+    CANFrame frame = {
+        .id = 0x100,
+        .dlc = 9,
+        .data = {0}
+    };
+
+    TEST_ASSERT_FALSE(can_validate_frame(&frame));
+}
+
+void test_can_small_buffer_rejected(void)
+{
+    CANFrame frame = {
+        .id = 0x100,
+        .dlc = 4,
+        .data = {0x5C, 0x50, 0x0C, 0x41}
+    };
+
+    uint8_t buffer[4] = {0};
+
+    TEST_ASSERT_FALSE(
+        can_encode_frame(&frame, buffer, sizeof(buffer))
+    );
+}
+
+void test_can_invalid_terminator(void)
+{
+    uint8_t buffer[] = {
+        0x01, 0x00, 0x02,
+        0x10, 0x20, 0x00
+    };
+
+    CANFrame decoded = {0};
+
+    TEST_ASSERT_FALSE(
+        can_decode_frame(buffer, sizeof(buffer), &decoded)
+    );
+}
+
+void test_can_null_pointer(void)
+{
+    TEST_ASSERT_FALSE(can_validate_frame(NULL));
+
+    TEST_ASSERT_FALSE(
+        can_encode_frame(NULL, NULL, 0)
+    );
+
+    TEST_ASSERT_FALSE(
+        can_decode_frame(NULL, 0, NULL)
+    );
+}
+
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -79,6 +179,12 @@ int main(void)
     RUN_TEST(test_engine_overheat_fault);
     RUN_TEST(test_valid_can_frame);
     RUN_TEST(test_invalid_can_identifier);
+    RUN_TEST(test_can_encode_decode_round_trip);
+    RUN_TEST(test_can_zero_length_payload);
+    RUN_TEST(test_can_invalid_dlc);
+    RUN_TEST(test_can_small_buffer_rejected);
+    RUN_TEST(test_can_invalid_terminator);
+    RUN_TEST(test_can_null_pointer);
 
     return UNITY_END();
 }

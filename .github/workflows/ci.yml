@@ -27,4 +27,4 @@ jobs:
         run: cmake --build build
 
       - name: Run Unit Tests
-        run: ./build/autoecu_tests
+        run: ctest --test-dir build --output-on-failure

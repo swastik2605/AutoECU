@@ -1,12 +1,20 @@
 
+
 #ifndef CAN_BUS_H
 #define CAN_BUS_H
 
 #include <stdbool.h>
 #include <stdint.h>
 
-#define CAN_MAX_DATA_LENGTH 8
-#define CAN_STANDARD_ID_MAX 0x7FF
+/* CAN configuration */
+#define CAN_MAX_DATA_LENGTH 8U
+#define CAN_STANDARD_ID_MAX 0x7FFU
+
+/* Custom CAN frame format */
+#define CAN_HEADER_SIZE 3U
+#define CAN_FRAME_OVERHEAD (CAN_HEADER_SIZE + 1U)
+#define CAN_TERMINATOR 0xAAU
+
 
 typedef struct
 {

@@ -18,7 +18,10 @@ FAULT_NAMES = {
     5: "Low Fuel"
 }
 
+
 def analyze_logs(filename):
+    valid_readings = 0
+    invalid_readings = 0
     total = 0
     faults = Counter()
 
@@ -36,6 +39,12 @@ def analyze_logs(filename):
                 valid = int(row["valid"])
                 fault_id = int(row["diagnostic_code"])
 
+                # Count valid and invalid sensor readings
+                if valid:
+                    valid_readings += 1
+                else:
+                    invalid_readings += 1
+
                 sensor = SENSOR_NAMES.get(sensor_id, "Unknown")
                 fault = FAULT_NAMES.get(fault_id, "Unknown")
 
@@ -49,6 +58,8 @@ def analyze_logs(filename):
 
         print("\n========== SUMMARY ==========")
         print(f"Total sensor readings: {total}")
+        print(f"Valid readings: {valid_readings}")
+        print(f"Invalid readings: {invalid_readings}")
         print(f"Fault events: {sum(faults.values())}")
 
         if faults:
