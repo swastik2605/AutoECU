@@ -1,0 +1,3 @@
+C:/Projects/AutoECU/build/CMakeFiles/autoecu.dir
+C:/Projects/AutoECU/build/CMakeFiles/edit_cache.dir
+C:/Projects/AutoECU/build/CMakeFiles/rebuild_cache.dir
