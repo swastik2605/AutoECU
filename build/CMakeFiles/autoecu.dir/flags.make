@@ -4,7 +4,7 @@
 # compile C with C:/msys64/ucrt64/bin/cc.exe
 C_DEFINES = 
 
-C_INCLUDES = 
+C_INCLUDES = @CMakeFiles\autoecu.dir\includes_C.rsp
 
 C_FLAGS = -std=c11 -Wall -Wextra -Wpedantic -Werror
 

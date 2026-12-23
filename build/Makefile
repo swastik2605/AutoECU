@@ -129,12 +129,106 @@ autoecu/fast:
 .PHONY : autoecu/fast
 
 #=============================================================================
+# Target rules for targets named autoecu_tests
+
+# Build rule for target.
+autoecu_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 autoecu_tests
+.PHONY : autoecu_tests
+
+# fast build rule for target.
+autoecu_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu_tests.dir\build.make CMakeFiles/autoecu_tests.dir/build
+.PHONY : autoecu_tests/fast
+
+#=============================================================================
 # Convenience rules to build test dependencies.
 
 # Build the dependencies of a test.
 test_prep/all: cmake_check_build_system
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 test_prep/all
 .PHONY : test_prep/all
+
+src/can_bus.obj: src/can_bus.c.obj
+.PHONY : src/can_bus.obj
+
+# target to build an object file
+src/can_bus.c.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu.dir\build.make CMakeFiles/autoecu.dir/src/can_bus.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu_tests.dir\build.make CMakeFiles/autoecu_tests.dir/src/can_bus.c.obj
+.PHONY : src/can_bus.c.obj
+
+src/can_bus.i: src/can_bus.c.i
+.PHONY : src/can_bus.i
+
+# target to preprocess a source file
+src/can_bus.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu.dir\build.make CMakeFiles/autoecu.dir/src/can_bus.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu_tests.dir\build.make CMakeFiles/autoecu_tests.dir/src/can_bus.c.i
+.PHONY : src/can_bus.c.i
+
+src/can_bus.s: src/can_bus.c.s
+.PHONY : src/can_bus.s
+
+# target to generate assembly for a file
+src/can_bus.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu.dir\build.make CMakeFiles/autoecu.dir/src/can_bus.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu_tests.dir\build.make CMakeFiles/autoecu_tests.dir/src/can_bus.c.s
+.PHONY : src/can_bus.c.s
+
+src/diagnostics.obj: src/diagnostics.c.obj
+.PHONY : src/diagnostics.obj
+
+# target to build an object file
+src/diagnostics.c.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu.dir\build.make CMakeFiles/autoecu.dir/src/diagnostics.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu_tests.dir\build.make CMakeFiles/autoecu_tests.dir/src/diagnostics.c.obj
+.PHONY : src/diagnostics.c.obj
+
+src/diagnostics.i: src/diagnostics.c.i
+.PHONY : src/diagnostics.i
+
+# target to preprocess a source file
+src/diagnostics.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu.dir\build.make CMakeFiles/autoecu.dir/src/diagnostics.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu_tests.dir\build.make CMakeFiles/autoecu_tests.dir/src/diagnostics.c.i
+.PHONY : src/diagnostics.c.i
+
+src/diagnostics.s: src/diagnostics.c.s
+.PHONY : src/diagnostics.s
+
+# target to generate assembly for a file
+src/diagnostics.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu.dir\build.make CMakeFiles/autoecu.dir/src/diagnostics.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu_tests.dir\build.make CMakeFiles/autoecu_tests.dir/src/diagnostics.c.s
+.PHONY : src/diagnostics.c.s
+
+src/ecu_controller.obj: src/ecu_controller.c.obj
+.PHONY : src/ecu_controller.obj
+
+# target to build an object file
+src/ecu_controller.c.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu.dir\build.make CMakeFiles/autoecu.dir/src/ecu_controller.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu_tests.dir\build.make CMakeFiles/autoecu_tests.dir/src/ecu_controller.c.obj
+.PHONY : src/ecu_controller.c.obj
+
+src/ecu_controller.i: src/ecu_controller.c.i
+.PHONY : src/ecu_controller.i
+
+# target to preprocess a source file
+src/ecu_controller.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu.dir\build.make CMakeFiles/autoecu.dir/src/ecu_controller.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu_tests.dir\build.make CMakeFiles/autoecu_tests.dir/src/ecu_controller.c.i
+.PHONY : src/ecu_controller.c.i
+
+src/ecu_controller.s: src/ecu_controller.c.s
+.PHONY : src/ecu_controller.s
+
+# target to generate assembly for a file
+src/ecu_controller.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu.dir\build.make CMakeFiles/autoecu.dir/src/ecu_controller.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu_tests.dir\build.make CMakeFiles/autoecu_tests.dir/src/ecu_controller.c.s
+.PHONY : src/ecu_controller.c.s
 
 src/main.obj: src/main.c.obj
 .PHONY : src/main.obj
@@ -160,6 +254,81 @@ src/main.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu.dir\build.make CMakeFiles/autoecu.dir/src/main.c.s
 .PHONY : src/main.c.s
 
+src/sensor.obj: src/sensor.c.obj
+.PHONY : src/sensor.obj
+
+# target to build an object file
+src/sensor.c.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu.dir\build.make CMakeFiles/autoecu.dir/src/sensor.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu_tests.dir\build.make CMakeFiles/autoecu_tests.dir/src/sensor.c.obj
+.PHONY : src/sensor.c.obj
+
+src/sensor.i: src/sensor.c.i
+.PHONY : src/sensor.i
+
+# target to preprocess a source file
+src/sensor.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu.dir\build.make CMakeFiles/autoecu.dir/src/sensor.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu_tests.dir\build.make CMakeFiles/autoecu_tests.dir/src/sensor.c.i
+.PHONY : src/sensor.c.i
+
+src/sensor.s: src/sensor.c.s
+.PHONY : src/sensor.s
+
+# target to generate assembly for a file
+src/sensor.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu.dir\build.make CMakeFiles/autoecu.dir/src/sensor.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu_tests.dir\build.make CMakeFiles/autoecu_tests.dir/src/sensor.c.s
+.PHONY : src/sensor.c.s
+
+tests/test_main.obj: tests/test_main.c.obj
+.PHONY : tests/test_main.obj
+
+# target to build an object file
+tests/test_main.c.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu_tests.dir\build.make CMakeFiles/autoecu_tests.dir/tests/test_main.c.obj
+.PHONY : tests/test_main.c.obj
+
+tests/test_main.i: tests/test_main.c.i
+.PHONY : tests/test_main.i
+
+# target to preprocess a source file
+tests/test_main.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu_tests.dir\build.make CMakeFiles/autoecu_tests.dir/tests/test_main.c.i
+.PHONY : tests/test_main.c.i
+
+tests/test_main.s: tests/test_main.c.s
+.PHONY : tests/test_main.s
+
+# target to generate assembly for a file
+tests/test_main.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu_tests.dir\build.make CMakeFiles/autoecu_tests.dir/tests/test_main.c.s
+.PHONY : tests/test_main.c.s
+
+tests/unity.obj: tests/unity.c.obj
+.PHONY : tests/unity.obj
+
+# target to build an object file
+tests/unity.c.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu_tests.dir\build.make CMakeFiles/autoecu_tests.dir/tests/unity.c.obj
+.PHONY : tests/unity.c.obj
+
+tests/unity.i: tests/unity.c.i
+.PHONY : tests/unity.i
+
+# target to preprocess a source file
+tests/unity.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu_tests.dir\build.make CMakeFiles/autoecu_tests.dir/tests/unity.c.i
+.PHONY : tests/unity.c.i
+
+tests/unity.s: tests/unity.c.s
+.PHONY : tests/unity.s
+
+# target to generate assembly for a file
+tests/unity.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu_tests.dir\build.make CMakeFiles/autoecu_tests.dir/tests/unity.c.s
+.PHONY : tests/unity.c.s
+
 # Help Target
 help:
 	@echo The following are some of the valid targets for this Makefile:
@@ -169,9 +338,28 @@ help:
 	@echo ... edit_cache
 	@echo ... rebuild_cache
 	@echo ... autoecu
+	@echo ... autoecu_tests
+	@echo ... src/can_bus.obj
+	@echo ... src/can_bus.i
+	@echo ... src/can_bus.s
+	@echo ... src/diagnostics.obj
+	@echo ... src/diagnostics.i
+	@echo ... src/diagnostics.s
+	@echo ... src/ecu_controller.obj
+	@echo ... src/ecu_controller.i
+	@echo ... src/ecu_controller.s
 	@echo ... src/main.obj
 	@echo ... src/main.i
 	@echo ... src/main.s
+	@echo ... src/sensor.obj
+	@echo ... src/sensor.i
+	@echo ... src/sensor.s
+	@echo ... tests/test_main.obj
+	@echo ... tests/test_main.i
+	@echo ... tests/test_main.s
+	@echo ... tests/unity.obj
+	@echo ... tests/unity.i
+	@echo ... tests/unity.s
 .PHONY : help
 
 

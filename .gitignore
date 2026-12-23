@@ -1,0 +1,20 @@
+
+# Build files
+build/
+cmake-build-*/
+
+# Generated ECU logs
+ecu_log.csv
+
+# Object and executable files
+*.o
+*.exe
+*.a
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db

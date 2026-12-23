@@ -8,7 +8,11 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
+  "C:/Projects/AutoECU/src/can_bus.c" "CMakeFiles/autoecu.dir/src/can_bus.c.obj" "gcc" "CMakeFiles/autoecu.dir/src/can_bus.c.obj.d"
+  "C:/Projects/AutoECU/src/diagnostics.c" "CMakeFiles/autoecu.dir/src/diagnostics.c.obj" "gcc" "CMakeFiles/autoecu.dir/src/diagnostics.c.obj.d"
+  "C:/Projects/AutoECU/src/ecu_controller.c" "CMakeFiles/autoecu.dir/src/ecu_controller.c.obj" "gcc" "CMakeFiles/autoecu.dir/src/ecu_controller.c.obj.d"
   "C:/Projects/AutoECU/src/main.c" "CMakeFiles/autoecu.dir/src/main.c.obj" "gcc" "CMakeFiles/autoecu.dir/src/main.c.obj.d"
+  "C:/Projects/AutoECU/src/sensor.c" "CMakeFiles/autoecu.dir/src/sensor.c.obj" "gcc" "CMakeFiles/autoecu.dir/src/sensor.c.obj.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

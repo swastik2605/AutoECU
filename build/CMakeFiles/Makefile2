@@ -63,10 +63,12 @@ CMAKE_BINARY_DIR = C:\Projects\AutoECU\build
 
 # The main recursive "all" target.
 all: CMakeFiles/autoecu.dir/all
+all: CMakeFiles/autoecu_tests.dir/all
 .PHONY : all
 
 # The main recursive "codegen" target.
 codegen: CMakeFiles/autoecu.dir/codegen
+codegen: CMakeFiles/autoecu_tests.dir/codegen
 .PHONY : codegen
 
 # The main recursive "preinstall" target.
@@ -75,6 +77,7 @@ preinstall:
 
 # The main recursive "clean" target.
 clean: CMakeFiles/autoecu.dir/clean
+clean: CMakeFiles/autoecu_tests.dir/clean
 .PHONY : clean
 
 #=============================================================================
@@ -84,12 +87,12 @@ clean: CMakeFiles/autoecu.dir/clean
 CMakeFiles/autoecu.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu.dir\build.make CMakeFiles/autoecu.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu.dir\build.make CMakeFiles/autoecu.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Projects\AutoECU\build\CMakeFiles --progress-num=1,2 "Built target autoecu"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Projects\AutoECU\build\CMakeFiles --progress-num=1,2,3,4,5,6 "Built target autoecu"
 .PHONY : CMakeFiles/autoecu.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/autoecu.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start C:\Projects\AutoECU\build\CMakeFiles 2
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Projects\AutoECU\build\CMakeFiles 6
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 CMakeFiles/autoecu.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start C:\Projects\AutoECU\build\CMakeFiles 0
 .PHONY : CMakeFiles/autoecu.dir/rule
@@ -101,13 +104,45 @@ autoecu: CMakeFiles/autoecu.dir/rule
 # codegen rule for target.
 CMakeFiles/autoecu.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu.dir\build.make CMakeFiles/autoecu.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Projects\AutoECU\build\CMakeFiles --progress-num=1,2 "Finished codegen for target autoecu"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Projects\AutoECU\build\CMakeFiles --progress-num=1,2,3,4,5,6 "Finished codegen for target autoecu"
 .PHONY : CMakeFiles/autoecu.dir/codegen
 
 # clean rule for target.
 CMakeFiles/autoecu.dir/clean:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu.dir\build.make CMakeFiles/autoecu.dir/clean
 .PHONY : CMakeFiles/autoecu.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/autoecu_tests.dir
+
+# All Build rule for target.
+CMakeFiles/autoecu_tests.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu_tests.dir\build.make CMakeFiles/autoecu_tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu_tests.dir\build.make CMakeFiles/autoecu_tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Projects\AutoECU\build\CMakeFiles --progress-num=7,8,9,10,11,12,13 "Built target autoecu_tests"
+.PHONY : CMakeFiles/autoecu_tests.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/autoecu_tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Projects\AutoECU\build\CMakeFiles 7
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 CMakeFiles/autoecu_tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Projects\AutoECU\build\CMakeFiles 0
+.PHONY : CMakeFiles/autoecu_tests.dir/rule
+
+# Convenience name for target.
+autoecu_tests: CMakeFiles/autoecu_tests.dir/rule
+.PHONY : autoecu_tests
+
+# codegen rule for target.
+CMakeFiles/autoecu_tests.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu_tests.dir\build.make CMakeFiles/autoecu_tests.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Projects\AutoECU\build\CMakeFiles --progress-num=7,8,9,10,11,12,13 "Finished codegen for target autoecu_tests"
+.PHONY : CMakeFiles/autoecu_tests.dir/codegen
+
+# clean rule for target.
+CMakeFiles/autoecu_tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\autoecu_tests.dir\build.make CMakeFiles/autoecu_tests.dir/clean
+.PHONY : CMakeFiles/autoecu_tests.dir/clean
 
 #=============================================================================
 # Targets to build the dependencies of tests.

@@ -1,1 +1,1 @@
-CMakeFiles/autoecu.dir/src/main.c.obj
+CMakeFiles/autoecu.dir/src/main.c.obj CMakeFiles/autoecu.dir/src/sensor.c.obj CMakeFiles/autoecu.dir/src/diagnostics.c.obj CMakeFiles/autoecu.dir/src/ecu_controller.c.obj CMakeFiles/autoecu.dir/src/can_bus.c.obj
